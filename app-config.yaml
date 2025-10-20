@@ -1,0 +1,39 @@
+# Frontend App Configuration
+app:
+  name: "Mobile POS Frontend"
+  version: "1.0.0"
+  description: "Next.js frontend for Mobile POS App"
+  
+  # API Configuration
+  api:
+    base_url: "${NEXT_PUBLIC_API_URL}"
+    endpoints:
+      health: "/health"
+      products_search: "/api/products/search"
+      purchase: "/api/purchase"
+  
+  # Environment Variables
+  environment:
+    NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL}"
+    NODE_ENV: "${NODE_ENV}"
+  
+  # Build Configuration
+  build:
+    output: "standalone"
+    target: "server"
+  
+  # Deployment Configuration
+  deployment:
+    platform: "azure"
+    container_registry: "your-registry.azurecr.io"
+    image_name: "mobile-pos-frontend"
+    port: 3000
+  
+  # Features
+  features:
+    product_search: true
+    quantity_control: true
+    payment_methods:
+      - "cash"
+      - "qr_scan"
+    responsive_design: true
